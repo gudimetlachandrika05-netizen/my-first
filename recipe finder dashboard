@@ -1,0 +1,221 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe Finder Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+}
+
+header{
+    background:linear-gradient(135deg,#ff7e5f,#feb47b);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+.search-box{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:70%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.search-box button{
+    padding:12px 20px;
+    border:none;
+    background:#ff7e5f;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    opacity:0.9;
+}
+
+.recipe-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.recipe-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.recipe-card:hover{
+    transform:translateY(-5px);
+}
+
+.recipe-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.recipe-content{
+    padding:15px;
+}
+
+.recipe-content h3{
+    margin-bottom:10px;
+    color:#333;
+}
+
+.recipe-content p{
+    color:#666;
+    margin-bottom:10px;
+}
+
+.recipe-content button{
+    padding:10px 15px;
+    border:none;
+    background:#28a745;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.recipe-content button:hover{
+    background:#218838;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+    background:#333;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍲 Recipe Finder Dashboard</h1>
+    <p>Search and discover delicious recipes</p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search recipes...">
+        <button onclick="searchRecipe()">Search</button>
+    </div>
+
+    <div class="recipe-grid" id="recipeGrid"></div>
+
+</div>
+
+<footer>
+    <p>© 2026 Recipe Finder Dashboard</p>
+</footer>
+
+<script>
+
+const recipes = [
+{
+    name:"Chicken Biryani",
+    image:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800",
+    description:"Aromatic rice dish with chicken and spices."
+},
+{
+    name:"Veg Pizza",
+    image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
+    description:"Cheesy pizza topped with fresh vegetables."
+},
+{
+    name:"Pasta Alfredo",
+    image:"https://images.unsplash.com/photo-1645112411341-6c4fd023882c?w=800",
+    description:"Creamy Italian pasta with rich Alfredo sauce."
+},
+{
+    name:"Chocolate Cake",
+    image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+    description:"Soft and delicious chocolate dessert."
+},
+{
+    name:"Burger",
+    image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",
+    description:"Juicy burger with fresh vegetables and cheese."
+},
+{
+    name:"Fried Rice",
+    image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
+    description:"Flavorful rice cooked with vegetables and sauces."
+}
+];
+
+function displayRecipes(recipeList){
+    const recipeGrid = document.getElementById("recipeGrid");
+
+    recipeGrid.innerHTML = "";
+
+    recipeList.forEach(recipe => {
+
+        recipeGrid.innerHTML += `
+        <div class="recipe-card">
+            <img src="${recipe.image}" alt="${recipe.name}">
+            <div class="recipe-content">
+                <h3>${recipe.name}</h3>
+                <p>${recipe.description}</p>
+                <button onclick="alert('Ingredients and cooking steps can be added here!')">
+                    View Recipe
+                </button>
+            </div>
+        </div>
+        `;
+    });
+}
+
+function searchRecipe(){
+
+    const searchValue =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    const filteredRecipes = recipes.filter(recipe =>
+        recipe.name.toLowerCase().includes(searchValue)
+    );
+
+    displayRecipes(filteredRecipes);
+}
+
+displayRecipes(recipes);
+
+</script>
+
+</body>
+</html>
+```
